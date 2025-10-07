@@ -1,0 +1,185 @@
+TABLAS
+CLIENTES
+INSERT INTO Clientes (nombre, apellido, telefono, direccion, email) VALUES
+('Juan', 'Perez', '223456789', 'Calle Falsa 123', 'juanp@gmail.com'),
+('Ana', 'Gomez', '226654321', 'Av. Siempre Viva 742', 'anag@hotmail.com'),
+('Carlos', 'Lopez', '221234567', 'Belgrano 543', 'carlitoz@hotmail.com'),
+('Lucia', 'Martinez', '225888888', 'San Juan 222', 'lucia.martinez@gmail.com'),
+('Pedro', 'Suarez', '229776611', '25 de Mayo 800', 'psuarez@gmail.com'),
+('Marina', 'Torres', '227788996', 'Mitre 312', 'marina.torres@gmail.com'),
+('Sofia', 'Diaz', '223422567', 'Cordoba 950', 'sofiad@gmail.com'),
+('Mario', 'Vega', '226612334', 'Rivadavia 872', 'mveg@hotmail.com'),
+('Laura', 'Fernandez', '221008877', 'Independencia 600', 'lauraf@hotmail.com'),
+('Oscar', 'Bruno', '223998877', 'Tucuman 223', 'obruno@gmail.com');
+
+-- MASCOTAS
+INSERT INTO Mascotas (nombre, especie, raza, sexo, fecha_nacimiento, id_cliente) VALUES
+('Fido', 'Perro', 'Labrador', 'M', '2017-02-13', 1),
+('Milo', 'Gato', 'Siames', 'M', '2019-05-20', 2),
+('Luna', 'Perro', 'Poodle', 'F', '2018-09-10', 3),
+('Simba', 'Gato', 'Persa', 'M', '2020-04-30', 4),
+('Bobby', 'Perro', 'Bulldog', 'M', '2021-01-01', 5),
+('Kitty', 'Gato', 'Mestizo', 'F', '2015-07-20', 6),
+('Rocky', 'Perro', 'Boxer', 'M', '2022-03-03', 7),
+('Nina', 'Gato', 'Maine Coon', 'F', '2019-11-15', 8),
+('Chloe', 'Perro', 'Beagle', 'F', '2018-11-11', 9),
+('Max', 'Perro', 'Dachshund', 'M', '2017-12-12', 10);
+
+-- VETERINARIOS
+INSERT INTO Veterinarios (nombre, apellido, matricula, telefono, email) VALUES
+('Laura', 'Alvarez', 'MAT001', '223100000', 'lalvarez@vet.com'),
+('Martin', 'Cabral', 'MAT002', '221344556', 'mcabral@vet.com'),
+('Carla', 'Mendez', 'MAT003', '221334455', 'cmendez@vet.com'),
+('Jorge', 'Diaz', 'MAT004', '229999999', 'jdiaz@vet.com'),
+('Andrea', 'Vega', 'MAT005', '227788900', 'avega@vet.com'),
+('Pedro', 'Simon', 'MAT006', '223123444', 'psimon@vet.com'),
+('Sofia', 'Perez', 'MAT007', '221789654', 'sperez@vet.com'),
+('Juan', 'Lobos', 'MAT008', '227709988', 'jlobos@vet.com'),
+('Maria', 'Suarez', 'MAT009', '223669988', 'msuarez@vet.com'),
+('Luciano', 'Tello', 'MAT010', '221445566', 'ltello@vet.com');
+
+-- CONSULTAS
+INSERT INTO Consultas (fecha, motivo, diagnostico, tratamiento, id_mascota, id_veterinario) VALUES
+('2024-06-10', 'Vacunación', 'Sano', 'Vacuna aplicada', 1, 1),
+('2024-06-12', 'Revisión', 'Alergia', 'Antihistamínico', 2, 2),
+('2024-06-05', 'Dolor pata', 'Esguince', 'Reposo', 3, 3),
+('2024-05-25', 'Control anual', 'Sano', 'Vitaminas', 4, 4),
+('2024-06-13', 'Vomitos', 'Gastritis', 'Dieta', 5, 5),
+('2024-06-12', 'Chequeo', 'Sano', 'Ninguno', 6, 6),
+('2024-06-01', 'Vacunación', 'Sano', 'Vacuna aplicada', 7, 7),
+('2024-06-08', 'Lastimadura', 'Herida leve', 'Curación', 8, 8),
+('2024-06-09', 'Desparasitacion', 'Parásitos', 'Pipeta', 9, 9),
+('2024-06-09', 'Infección', 'Otitis', 'Antibiótico', 10, 2);
+
+-- SERVICIOS
+INSERT INTO Servicios (descripcion, precio) VALUES
+('Vacunación Rabia', 1500.00),
+('Desparasitación', 1200.50),
+('Curación herida', 2000.00),
+('Consulta general', 1000.00),
+('Ecografía', 3700.00),
+('Análisis sangre', 2200.00),
+('Corte de uñas', 500.00),
+('Radiografía', 5200.00),
+('Vacunación Parvovirus', 1800.00),
+('Internación', 7000.00);
+
+-- CONSULTA_SERVICIO
+INSERT INTO Consulta_Servicio (id_consulta, id_servicio, cantidad) VALUES
+(1, 1, 1),
+(2, 4, 1),
+(3, 3, 1),
+(4, 4, 1),
+(5, 2, 2),
+(6, 1, 1),
+(7, 1, 1),
+(8, 3, 2),
+(9, 9, 1),
+(10, 6, 1);
+
+ Vista 1: Detalle completo de consulta (con nombres de dueño, mascota y veterinario)
+CREATE VIEW vw_consultas_detalles AS
+SELECT 
+    c.id_consulta,
+    m.nombre AS mascota,
+    cl.nombre AS duenio,
+    v.nombre AS veterinario,
+    c.motivo,
+    c.diagnostico,
+    c.tratamiento,
+    c.fecha
+FROM Consultas c
+JOIN Mascotas m ON c.id_mascota = m.id_mascota
+JOIN Clientes cl ON m.id_cliente = cl.id_cliente
+JOIN Veterinarios v ON c.id_veterinario = v.id_veterinario;
+
+-- Vista 2: Mascotas, su dueño y cantidad de consultas
+CREATE VIEW vw_mascotas_consultas AS
+SELECT 
+    m.nombre AS mascota,
+    cl.nombre AS duenio,
+    COUNT(c.id_consulta) AS cantidad_consultas
+FROM Mascotas m
+JOIN Clientes cl ON m.id_cliente = cl.id_cliente
+LEFT JOIN Consultas c ON c.id_mascota = m.id_mascota
+GROUP BY m.nombre, cl.nombre;
+
+-- Vista 3: Últimas consultas por cada mascota
+CREATE VIEW vw_ultimas_consultas AS
+SELECT m.nombre AS mascota, MAX(c.fecha) AS fecha_ultima_consulta
+FROM Mascotas m
+JOIN Consultas c ON c.id_mascota = m.id_mascota
+GROUP BY m.id_mascota, m.nombre;
+
+fUNCIONES
+Función 1: Cantidad de consultas de una mascota
+DELIMITER $$
+CREATE FUNCTION cantidad_consultas_mascota(mascotaId INT) RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE total INT;
+    SELECT COUNT(*) INTO total FROM Consultas WHERE id_mascota = mascotaId;
+    RETURN total;
+END $$
+DELIMITER ;
+
+-- Función 2: Total a pagar por los servicios de una consulta
+DELIMITER $$
+CREATE FUNCTION total_pagar_consulta(consultaId INT) RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    DECLARE total DECIMAL(10,2);
+    SELECT SUM(s.precio * cs.cantidad)
+    INTO total
+    FROM Consulta_Servicio cs
+    JOIN Servicios s ON cs.id_servicio = s.id_servicio
+    WHERE cs.id_consulta = consultaId;
+    RETURN IFNULL(total, 0);
+END $$
+DELIMITER ;
+
+Stored Procedures
+SP 1: Consultas de un cliente específico (por su ID)
+DELIMITER $$
+CREATE PROCEDURE sp_consultas_cliente(IN clienteId INT)
+BEGIN
+    SELECT c.*
+    FROM Consultas c
+    JOIN Mascotas m ON c.id_mascota = m.id_mascota
+    WHERE m.id_cliente = clienteId;
+END $$
+DELIMITER ;
+
+-- SP 2: Listar servicios realizados en una fecha determinada
+DELIMITER $$
+CREATE PROCEDURE sp_servicios_fecha(IN fecha DATE)
+BEGIN
+    SELECT c.id_consulta, s.descripcion, cs.cantidad, s.precio
+    FROM Consultas c
+    JOIN Consulta_Servicio cs ON c.id_consulta = cs.id_consulta
+    JOIN Servicios s ON cs.id_servicio = s.id_servicio
+    WHERE c.fecha = fecha;
+END $$
+DELIMITER ;
+
+Triggers
+DELIMITER $$
+CREATE TRIGGER before_insert_cliente_upper
+BEFORE INSERT ON Clientes
+FOR EACH ROW
+BEGIN
+    SET NEW.nombre = UPPER(NEW.nombre);
+    SET NEW.apellido = UPPER(NEW.apellido);
+END $$
+DELIMITER ;
+Trigger 2:
+DELIMITER $$
+CREATE TRIGGER before_insert_mascota_raza
+BEFORE INSERT ON Mascotas
+FOR EACH ROW
+BEGIN
+    IF NEW.raza IS NULL OR NEW.raza = '' THEN
+        SET NEW.raza = 'Sin raza';
+    END IF;
+END $$
+DELIMITER ;
